@@ -12,6 +12,7 @@ import { BrowserAnimationsModule } from '@angular/platform-browser/animations';
 import { TasklistComponent } from './Pages/tasklist/tasklist.component';
 import { MainComponent } from './Pages/main/main.component';
 import { TaskmanageComponent } from './Pages/taskmanage/taskmanage.component';
+import { TaskGridComponent } from './Pages/task-grid/task-grid.component';
 
 
 
@@ -22,7 +23,8 @@ import { TaskmanageComponent } from './Pages/taskmanage/taskmanage.component';
     TasklistComponent,
     MainComponent,
     TaskmanageComponent,
-    TaskComponent
+    TaskComponent,
+    TaskGridComponent
   ],
   imports: [
     BrowserModule,

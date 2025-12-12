@@ -1,0 +1,63 @@
+      <!-- Task Grid -->
+      <div class="card mt-4 shadow p-3 mb-5 bg-white rounded">
+        <div class="card-body">
+          <h5 class="card-title text-center mb-4">Task List</h5>
+          <!-- Search Box -->
+          <input type="text" class="form-control mb-3" placeholder="Search tasks" [(ngModel)]="searchTerm">
+
+          <!-- Grid Table -->
+          <div class="table-responsive">
+            <table class="table table-striped">
+              <thead>
+                <tr>
+                  <th hidden="hidden">Id</th>
+                  <th (click)="sortBy = 'title'; toggleSortOrder()">
+                    Title
+                    <span *ngIf="sortBy === 'title'" class="sorting-icon">
+                      <i class="fas fa-sort"></i>
+                    </span>
+                  </th>
+                  <th (click)="sortBy = 'description'; toggleSortOrder()">
+                    Description
+                    <span *ngIf="sortBy === 'description'" class="sorting-icon">
+                      <i class="fas fa-sort"></i>
+                    </span>
+                  </th>
+                  <th (click)="sortBy = 'dueDate'; toggleSortOrder()">
+                    Due Date
+                    <span *ngIf="sortBy === 'dueDate'" class="sorting-icon">
+                      <i class="fas fa-sort"></i>
+                    </span>
+                  </th>
+                </tr>
+                
+              </thead>
+              <tbody>
+                <!-- Loop through filtered tasks and display in table rows -->
+                <tr *ngFor="let taskItem of filterTasks()">
+                  <td hidden="hidden">{{ taskItem.id }}</td>
+                  <td>{{ taskItem.title }}</td>
+                  <td>{{ taskItem.description }}</td>
+                  <td>{{ taskItem.dueDate | date:'yyyy/MM/dd' }}</td>
+                  <td>
+                    <div class="btn-group btn-group-sm" role="group">
+                      <!-- Edit Button -->
+                      <button type="button" class="btn btn-primary" style="width: 80px; height: 30px; margin-right: 5px;" (click)="onEdit(taskItem.id)">Edit</button>
+                      <!-- Delete Button -->
+                      <button type="button" class="btn btn-danger" style="width: 80px; height: 30px; margin-right: 5px;" (click)="onDelete(taskItem.id)">Delete</button>
+                      <!-- Complete Button -->
+                      <button type="button" class="btn btn-success" style="width: 80px; height: 30px; margin-right: 5px;" (click)="onComplete(taskItem.id)">Complete</button>
+                    </div>
+                  </td> 
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <!-- Pagination -->
+          <div class="pagination">
+            <button class="btn btn-sm btn-primary" [disabled]="currentPage === 1" (click)="onPageChange(currentPage - 1)">Previous</button>
+            <span>{{ currentPage }} / {{ getTotalPages() }}</span>
+            <button class="btn btn-sm btn-primary" [disabled]="currentPage === getTotalPages()" (click)="onPageChange(currentPage + 1)">Next</button>
+          </div>          
+        </div>
+      </div>

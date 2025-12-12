@@ -21,7 +21,7 @@ export class TasklistComponent {
   // Define task as a FormGroup
   constructor(private fb: FormBuilder, private api: TaskService, private tostr: ToastrService) { }
   imagesrc = "C:\Users\madus\Pictures\\Screenshots\a";
-  
+    sortOrder: 'asc' | 'desc' = 'asc'; // <-- Add this
 
   ngOnInit() {
     this.GetTasks();
@@ -34,6 +34,7 @@ export class TasklistComponent {
     })
   }
 
+ 
   filterTasks() {
     // Filter tasks based on search term and sort
     let filteredTasks = this.tasks.filter(task =>

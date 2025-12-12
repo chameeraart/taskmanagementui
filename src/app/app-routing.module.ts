@@ -17,7 +17,7 @@ const routes: Routes = [
   },
   {
     path: 'main',
-    component: MainComponent // MainComponent will be loaded when accessing '/main'
+    component: MainComponent 
   },
   {
     path: 'task',

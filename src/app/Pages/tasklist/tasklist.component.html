@@ -21,55 +21,49 @@
 
 <!-- Task Grid -->
 <div class="container mt-5">
-  <div class="card">
+  <div class="card shadow-sm rounded">
     <div class="card-body">
-      <h5 class="card-title text-center mb-4">Task List</h5>
+      <h4 class="card-title text-center mb-4">Task List</h4>
       
       <!-- Search Box -->
-      <div class="input-group mb-3">
+      <div class="input-group mb-4">
+        <span class="input-group-text bg-white"><i class="fas fa-search"></i></span>
         <input type="text" class="form-control" placeholder="Search tasks" [(ngModel)]="searchTerm">
       </div>
 
       <!-- Grid Table -->
       <div class="table-responsive">
-        <table class="table table-striped">
-          <thead>
+        <table class="table table-hover align-middle">
+          <thead class="table-dark">
             <tr>
-              <th hidden="hidden">Id</th>
-              <th (click)="sortBy = 'title'; toggleSortOrder()">
+              <th hidden>Id</th>
+              <th (click)="sortBy = 'title'; toggleSortOrder()" style="cursor:pointer">
                 Title
-                <span *ngIf="sortBy === 'title'" class="sorting-icon">
-                  <i class="fas fa-sort"></i>
-                </span>
+                <i *ngIf="sortBy === 'title'" class="fas" [ngClass]="sortOrder === 'asc' ? 'fa-sort-up' : 'fa-sort-down'"></i>
               </th>
-              <th (click)="sortBy = 'description'; toggleSortOrder()">
+              <th (click)="sortBy = 'description'; toggleSortOrder()" style="cursor:pointer">
                 Description
-                <span *ngIf="sortBy === 'description'" class="sorting-icon">
-                  <i class="fas fa-sort"></i>
-                </span>
+                <i *ngIf="sortBy === 'description'" class="fas" [ngClass]="sortOrder === 'asc' ? 'fa-sort-up' : 'fa-sort-down'"></i>
               </th>
-              <th (click)="sortBy = 'dueDate'; toggleSortOrder()">
+              <th (click)="sortBy = 'dueDate'; toggleSortOrder()" style="cursor:pointer">
                 Due Date
-                <span *ngIf="sortBy === 'dueDate'" class="sorting-icon">
-                  <i class="fas fa-sort"></i>
-                </span>
+                <i *ngIf="sortBy === 'dueDate'" class="fas" [ngClass]="sortOrder === 'asc' ? 'fa-sort-up' : 'fa-sort-down'"></i>
               </th>
               <th>Status</th>
             </tr>
           </thead>
           <tbody>
-            <!-- Loop through filtered tasks and display in table rows -->
             <tr *ngFor="let taskItem of filterTasks()">
-              <td hidden="hidden">{{ taskItem.id }}</td>
+              <td hidden>{{ taskItem.id }}</td>
               <td>{{ taskItem.title }}</td>
               <td>{{ taskItem.description }}</td>
               <td>{{ taskItem.dueDate | date:'yyyy/MM/dd' }}</td>
               <td>
-                <span *ngIf="taskItem.status" class="text-success">
-                  <i class="fas fa-check-circle"></i> <!-- Icon for completed task -->
+                <span *ngIf="taskItem.status" class="badge bg-success">
+                  <i class="fas fa-check-circle"></i> Completed
                 </span>
-                <span *ngIf="!taskItem.status" class="text-danger">
-                  <i class="fas fa-times-circle"></i> <!-- Icon for not completed task -->
+                <span *ngIf="!taskItem.status" class="badge bg-danger">
+                  <i class="fas fa-times-circle"></i> Pending
                 </span>
               </td>              
             </tr>
@@ -78,11 +72,16 @@
       </div>
 
       <!-- Pagination -->
-      <div class="d-flex justify-content-center">
-        <button class="btn btn-sm btn-primary mr-2" [disabled]="currentPage === 1" (click)="onPageChange(currentPage - 1)">Previous</button>
-        <span>{{ currentPage }} / {{ getTotalPages() }}</span>
-        <button class="btn btn-sm btn-primary ml-2" [disabled]="currentPage === getTotalPages()" (click)="onPageChange(currentPage + 1)">Next</button>
+      <div class="d-flex justify-content-center align-items-center mt-3 gap-2">
+        <button class="btn btn-outline-primary btn-sm" [disabled]="currentPage === 1" (click)="onPageChange(currentPage - 1)">
+          <i class="fas fa-chevron-left"></i> Previous
+        </button>
+        <span class="fw-bold">{{ currentPage }} / {{ getTotalPages() }}</span>
+        <button class="btn btn-outline-primary btn-sm" [disabled]="currentPage === getTotalPages()" (click)="onPageChange(currentPage + 1)">
+          Next <i class="fas fa-chevron-right"></i>
+        </button>
       </div>
     </div>
   </div>
 </div>
+
